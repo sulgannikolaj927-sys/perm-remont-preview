@@ -600,3 +600,33 @@ window.addEventListener('keydown', (e) => {
   } else if (e.key === 'Delete' || e.key === 'Backspace') {
     e.preventDefault();
     store.deleteSelected();
+  } else if (e.key === 'Escape') {
+    editor2d.finishWallChain();
+    editor2d.setTool('select');
+    syncToolbarActive('select');
+    store.setSelection(null);
+  }
+});
+
+window.addEventListener('resize', () => {
+  editor2d.resize();
+  if (viewMode !== '2d') scene3d.resize();
+});
+
+window.__EDITOR__ = {
+  store,
+  editor2d,
+  scene3d,
+  setViewMode,
+  openCatalog: () => { sidePanelMode = 'catalog'; syncToolbarActive(null, 'catalog'); renderInspector(); if (isMobile()) openInspectorDrawer(); },
+  openSummary: openSummaryModal,
+  getMetrics: () => computeProjectMetrics({ ...store.data, rooms: store.rooms }),
+  worldToCanvas: (wx, wy) => {
+    const r = el('canvas-2d').getBoundingClientRect();
+    const p = editor2d.worldToScreen(wx, wy);
+    return { x: r.left + p.x, y: r.top + p.y };
+  }
+};
+
+setViewMode('2d');
+onStoreChange();

@@ -594,3 +594,135 @@ export class Editor2D {
         ctx.setLineDash([4, 3]);
         ctx.strokeRect(-ow / 2, -th / 2, ow, th);
         ctx.setLineDash([]);
+      } else if (op.type === 'sliding') {
+        ctx.strokeStyle = isSel ? '#B4532A' : '#8C4D2D';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(-ow / 2, -2); ctx.lineTo(ow * 0.1, -2);
+        ctx.moveTo(-ow * 0.1, 2); ctx.lineTo(ow / 2, 2);
+        ctx.stroke();
+      } else {
+        const sw = op.swing || 1;
+        const fl = op.flip || 1;
+        const hingeX = fl > 0 ? -ow / 2 : ow / 2;
+        ctx.strokeStyle = isSel ? '#B4532A' : '#9B5633';
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        if (fl > 0) {
+          ctx.arc(hingeX, 0, ow, sw > 0 ? 0 : -Math.PI / 2, sw > 0 ? Math.PI / 2 : 0);
+        } else {
+          ctx.arc(hingeX, 0, ow, sw > 0 ? Math.PI / 2 : Math.PI, sw > 0 ? Math.PI : Math.PI * 1.5);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(hingeX, 0);
+        ctx.lineTo(hingeX, sw * ow);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 4b. Размерные линии поверх стен и окон
+    for (const w of this.store.data.walls) {
+      const ep = getWallEndpoints(w, nodeMap);
+      if (!ep || ep.len < 0.5) continue;
+      const p1 = this.worldToScreen(ep.a.x, ep.a.y);
+      const p2 = this.worldToScreen(ep.b.x, ep.b.y);
+      this._drawDimension(ctx, p1, p2, ep.len, sel?.type === 'wall' && sel.id === w.id);
+    }
+
+    // 5. Узлы стен
+    for (const n of this.store.data.nodes) {
+      const sp = this.worldToScreen(n.x, n.y);
+      const isSel = sel?.type === 'node' && sel.id === n.id;
+      ctx.save();
+      ctx.fillStyle = isSel ? '#B4532A' : '#FFFFFF';
+      ctx.strokeStyle = isSel ? '#FFFFFF' : '#1E222B';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, isSel ? 7 : 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 6. Подписи комнат в центроиде
+    for (const r of this.store.rooms) {
+      const sp = this.worldToScreen(r.centroid.x, r.centroid.y);
+      const label = r.name;
+      const areaTxt = r.area.toFixed(1) + ' м²';
+      ctx.save();
+      ctx.font = '700 12px Montserrat, sans-serif';
+      const tw = Math.max(ctx.measureText(label).width, ctx.measureText(areaTxt).width) + 18;
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.strokeStyle = 'rgba(26,29,36,0.14)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(sp.x - tw / 2, sp.y - 18, tw, 36, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#1A1D24';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, sp.x, sp.y - 6);
+      ctx.font = '600 11px Montserrat, sans-serif';
+      ctx.fillStyle = '#B4532A';
+      ctx.fillText(areaTxt, sp.x, sp.y + 9);
+      ctx.restore();
+    }
+
+    // 7. Предпросмотр рисуемой стены
+    if (this.tool === 'wall' && this.wallChainStart && this.hoverWorld) {
+      const p1 = this.worldToScreen(this.wallChainStart.x, this.wallChainStart.y);
+      const p2 = this.worldToScreen(this.hoverWorld.x, this.hoverWorld.y);
+      const len = dist(this.wallChainStart.x, this.wallChainStart.y, this.hoverWorld.x, this.hoverWorld.y);
+      ctx.save();
+      ctx.strokeStyle = '#B4532A';
+      ctx.lineWidth = 6;
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (len >= 0.2) this._drawDimension(ctx, p1, p2, len, true);
+      ctx.restore();
+    }
+  }
+
+  _drawDimension(ctx, p1, p2, lenMeters, highlight) {
+    const mx = (p1.x + p2.x) / 2;
+    const my = (p1.y + p2.y) / 2;
+    const dx = p2.x - p1.x;
+    const dy = p2.y - p1.y;
+    const dpx = Math.hypot(dx, dy);
+    if (dpx < 42) return;
+    const nx = -dy / dpx;
+    const ny = dx / dpx;
+    const off = 18;
+    const tx = mx + nx * off;
+    const ty = my + ny * off;
+    const txt = lenMeters.toFixed(2) + ' м';
+
+    ctx.save();
+    ctx.font = highlight ? '700 11px Montserrat, sans-serif' : '600 10px Montserrat, sans-serif';
+    const w = ctx.measureText(txt).width + 10;
+    ctx.fillStyle = highlight ? '#B4532A' : 'rgba(255,255,255,0.92)';
+    ctx.beginPath();
+    ctx.roundRect(tx - w / 2, ty - 8, w, 16, 4);
+    ctx.fill();
+    ctx.fillStyle = highlight ? '#FFFFFF' : '#3E434E';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(txt, tx, ty + 0.5);
+    ctx.restore();
+  }
+
+  exportPNG() {
+    this.render();
+    return this.canvas.toDataURL('image/png');
+  }
+}

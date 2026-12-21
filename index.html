@@ -29,6 +29,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
 
 <link rel='stylesheet' id='remont-perm-styles-css' href='assets/styles.css?ver=1.1.0' media='all' />
+<link rel='stylesheet' id='remont-perm-gallery-css' href='assets/gallery.css?ver=1.1.0' media='all' />
 <link rel="canonical" href="./" />
 </head>
 <body class="home wp-singular page-template page-template-page-direction page-template-page-direction-php page page-id-4 wp-theme-remont-perm" data-section="remont-pod-klyuch">
@@ -471,6 +472,271 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </div>
   </section>
 
+  <section class="rh-sec rh-soft gal reveal" id="gallery" aria-label="Галерея">
+  <div class="container">
+    <div class="rh-head">
+      <span class="rh-kicker">Примеры интерьеров и объектов</span>
+      <h2 class="gal__title">Галерея</h2>
+    </div>
+    <div class="gal__tabs" role="tablist" aria-label="Категории галереи">
+              <button type="button" class="gal__tab is-active" role="tab" aria-selected="true" data-filter="kv">Квартиры</button>
+              <button type="button" class="gal__tab" role="tab" aria-selected="false" data-filter="dom">Дома</button>
+              <button type="button" class="gal__tab" role="tab" aria-selected="false" data-filter="kom">Коммерция</button>
+              <button type="button" class="gal__tab" role="tab" aria-selected="false" data-filter="gar">Гаражи</button>
+            <button type="button" class="gal__tab" role="tab" aria-selected="false" data-filter="all">Все</button>
+    </div>
+        <div class="gal__subtabs" data-subtabs="dom" hidden role="tablist" aria-label="Материал дома">
+              <button type="button" class="gal__subtab is-active" data-mat-filter="all">Все материалы</button>
+              <button type="button" class="gal__subtab" data-mat-filter="kirpich">Кирпич</button>
+              <button type="button" class="gal__subtab" data-mat-filter="gazobeton">Газобетон</button>
+              <button type="button" class="gal__subtab" data-mat-filter="karkas">Каркас</button>
+              <button type="button" class="gal__subtab" data-mat-filter="beton">Бетон</button>
+          </div>
+        <div class="gal__grid" data-gallery>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-1.webp" aria-label="Открыть изображение Квартиры 1">
+          <img src="assets/img/gallery/ex-remont-kv-1-640.webp" srcset="assets/img/gallery/ex-remont-kv-1-640.webp 640w, assets/img/gallery/ex-remont-kv-1.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-2.webp" aria-label="Открыть изображение Квартиры 2">
+          <img src="assets/img/gallery/ex-remont-kv-2-640.webp" srcset="assets/img/gallery/ex-remont-kv-2-640.webp 640w, assets/img/gallery/ex-remont-kv-2.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-3.webp" aria-label="Открыть изображение Квартиры 3">
+          <img src="assets/img/gallery/ex-remont-kv-3-640.webp" srcset="assets/img/gallery/ex-remont-kv-3-640.webp 640w, assets/img/gallery/ex-remont-kv-3.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-4.webp" aria-label="Открыть изображение Квартиры 4">
+          <img src="assets/img/gallery/ex-remont-kv-4-640.webp" srcset="assets/img/gallery/ex-remont-kv-4-640.webp 640w, assets/img/gallery/ex-remont-kv-4.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-5.webp" aria-label="Открыть изображение Квартиры 5">
+          <img src="assets/img/gallery/ex-remont-kv-5-640.webp" srcset="assets/img/gallery/ex-remont-kv-5-640.webp 640w, assets/img/gallery/ex-remont-kv-5.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-6.webp" aria-label="Открыть изображение Квартиры 6">
+          <img src="assets/img/gallery/ex-remont-kv-6-640.webp" srcset="assets/img/gallery/ex-remont-kv-6-640.webp 640w, assets/img/gallery/ex-remont-kv-6.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-7.webp" aria-label="Открыть изображение Квартиры 7">
+          <img src="assets/img/gallery/ex-remont-kv-7-640.webp" srcset="assets/img/gallery/ex-remont-kv-7-640.webp 640w, assets/img/gallery/ex-remont-kv-7.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-8.webp" aria-label="Открыть изображение Квартиры 8">
+          <img src="assets/img/gallery/ex-remont-kv-8-640.webp" srcset="assets/img/gallery/ex-remont-kv-8-640.webp 640w, assets/img/gallery/ex-remont-kv-8.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-9.webp" aria-label="Открыть изображение Квартиры 9">
+          <img src="assets/img/gallery/ex-remont-kv-9-640.webp" srcset="assets/img/gallery/ex-remont-kv-9-640.webp 640w, assets/img/gallery/ex-remont-kv-9.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-10.webp" aria-label="Открыть изображение Квартиры 10">
+          <img src="assets/img/gallery/ex-remont-kv-10-640.webp" srcset="assets/img/gallery/ex-remont-kv-10-640.webp 640w, assets/img/gallery/ex-remont-kv-10.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-11.webp" aria-label="Открыть изображение Квартиры 11">
+          <img src="assets/img/gallery/ex-remont-kv-11-640.webp" srcset="assets/img/gallery/ex-remont-kv-11-640.webp 640w, assets/img/gallery/ex-remont-kv-11.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-12.webp" aria-label="Открыть изображение Квартиры 12">
+          <img src="assets/img/gallery/ex-remont-kv-12-640.webp" srcset="assets/img/gallery/ex-remont-kv-12-640.webp 640w, assets/img/gallery/ex-remont-kv-12.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-13.webp" aria-label="Открыть изображение Квартиры 13">
+          <img src="assets/img/gallery/ex-remont-kv-13-640.webp" srcset="assets/img/gallery/ex-remont-kv-13-640.webp 640w, assets/img/gallery/ex-remont-kv-13.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-14.webp" aria-label="Открыть изображение Квартиры 14">
+          <img src="assets/img/gallery/ex-remont-kv-14-640.webp" srcset="assets/img/gallery/ex-remont-kv-14-640.webp 640w, assets/img/gallery/ex-remont-kv-14.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-15.webp" aria-label="Открыть изображение Квартиры 15">
+          <img src="assets/img/gallery/ex-remont-kv-15-640.webp" srcset="assets/img/gallery/ex-remont-kv-15-640.webp 640w, assets/img/gallery/ex-remont-kv-15.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-16.webp" aria-label="Открыть изображение Квартиры 16">
+          <img src="assets/img/gallery/ex-remont-kv-16-640.webp" srcset="assets/img/gallery/ex-remont-kv-16-640.webp 640w, assets/img/gallery/ex-remont-kv-16.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-17.webp" aria-label="Открыть изображение Квартиры 17">
+          <img src="assets/img/gallery/ex-remont-kv-17-640.webp" srcset="assets/img/gallery/ex-remont-kv-17-640.webp 640w, assets/img/gallery/ex-remont-kv-17.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-18.webp" aria-label="Открыть изображение Квартиры 18">
+          <img src="assets/img/gallery/ex-remont-kv-18-640.webp" srcset="assets/img/gallery/ex-remont-kv-18-640.webp 640w, assets/img/gallery/ex-remont-kv-18.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-19.webp" aria-label="Открыть изображение Квартиры 19">
+          <img src="assets/img/gallery/ex-remont-kv-19-640.webp" srcset="assets/img/gallery/ex-remont-kv-19-640.webp 640w, assets/img/gallery/ex-remont-kv-19.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kv" data-full="assets/img/gallery/ex-remont-kv-20.webp" aria-label="Открыть изображение Квартиры 20">
+          <img src="assets/img/gallery/ex-remont-kv-20-640.webp" srcset="assets/img/gallery/ex-remont-kv-20-640.webp 640w, assets/img/gallery/ex-remont-kv-20.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="kirpich" hidden data-full="assets/img/gallery/ex-remont-dom-1.webp" aria-label="Открыть изображение Дома 1">
+          <img src="assets/img/gallery/ex-remont-dom-1-640.webp" srcset="assets/img/gallery/ex-remont-dom-1-640.webp 640w, assets/img/gallery/ex-remont-dom-1.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="kirpich" hidden data-full="assets/img/gallery/ex-remont-dom-2.webp" aria-label="Открыть изображение Дома 2">
+          <img src="assets/img/gallery/ex-remont-dom-2-640.webp" srcset="assets/img/gallery/ex-remont-dom-2-640.webp 640w, assets/img/gallery/ex-remont-dom-2.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="kirpich" hidden data-full="assets/img/gallery/ex-remont-dom-3.webp" aria-label="Открыть изображение Дома 3">
+          <img src="assets/img/gallery/ex-remont-dom-3-640.webp" srcset="assets/img/gallery/ex-remont-dom-3-640.webp 640w, assets/img/gallery/ex-remont-dom-3.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="kirpich" hidden data-full="assets/img/gallery/ex-remont-dom-4.webp" aria-label="Открыть изображение Дома 4">
+          <img src="assets/img/gallery/ex-remont-dom-4-640.webp" srcset="assets/img/gallery/ex-remont-dom-4-640.webp 640w, assets/img/gallery/ex-remont-dom-4.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="kirpich" hidden data-full="assets/img/gallery/ex-remont-dom-5.webp" aria-label="Открыть изображение Дома 5">
+          <img src="assets/img/gallery/ex-remont-dom-5-640.webp" srcset="assets/img/gallery/ex-remont-dom-5-640.webp 640w, assets/img/gallery/ex-remont-dom-5.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="gazobeton" hidden data-full="assets/img/gallery/ex-remont-dom-6.webp" aria-label="Открыть изображение Дома 6">
+          <img src="assets/img/gallery/ex-remont-dom-6-640.webp" srcset="assets/img/gallery/ex-remont-dom-6-640.webp 640w, assets/img/gallery/ex-remont-dom-6.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="gazobeton" hidden data-full="assets/img/gallery/ex-remont-dom-7.webp" aria-label="Открыть изображение Дома 7">
+          <img src="assets/img/gallery/ex-remont-dom-7-640.webp" srcset="assets/img/gallery/ex-remont-dom-7-640.webp 640w, assets/img/gallery/ex-remont-dom-7.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="gazobeton" hidden data-full="assets/img/gallery/ex-remont-dom-8.webp" aria-label="Открыть изображение Дома 8">
+          <img src="assets/img/gallery/ex-remont-dom-8-640.webp" srcset="assets/img/gallery/ex-remont-dom-8-640.webp 640w, assets/img/gallery/ex-remont-dom-8.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="gazobeton" hidden data-full="assets/img/gallery/ex-remont-dom-9.webp" aria-label="Открыть изображение Дома 9">
+          <img src="assets/img/gallery/ex-remont-dom-9-640.webp" srcset="assets/img/gallery/ex-remont-dom-9-640.webp 640w, assets/img/gallery/ex-remont-dom-9.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="gazobeton" hidden data-full="assets/img/gallery/ex-remont-dom-10.webp" aria-label="Открыть изображение Дома 10">
+          <img src="assets/img/gallery/ex-remont-dom-10-640.webp" srcset="assets/img/gallery/ex-remont-dom-10-640.webp 640w, assets/img/gallery/ex-remont-dom-10.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="karkas" hidden data-full="assets/img/gallery/ex-remont-dom-11.webp" aria-label="Открыть изображение Дома 11">
+          <img src="assets/img/gallery/ex-remont-dom-11-640.webp" srcset="assets/img/gallery/ex-remont-dom-11-640.webp 640w, assets/img/gallery/ex-remont-dom-11.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="karkas" hidden data-full="assets/img/gallery/ex-remont-dom-12.webp" aria-label="Открыть изображение Дома 12">
+          <img src="assets/img/gallery/ex-remont-dom-12-640.webp" srcset="assets/img/gallery/ex-remont-dom-12-640.webp 640w, assets/img/gallery/ex-remont-dom-12.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="karkas" hidden data-full="assets/img/gallery/ex-remont-dom-13.webp" aria-label="Открыть изображение Дома 13">
+          <img src="assets/img/gallery/ex-remont-dom-13-640.webp" srcset="assets/img/gallery/ex-remont-dom-13-640.webp 640w, assets/img/gallery/ex-remont-dom-13.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="karkas" hidden data-full="assets/img/gallery/ex-remont-dom-14.webp" aria-label="Открыть изображение Дома 14">
+          <img src="assets/img/gallery/ex-remont-dom-14-640.webp" srcset="assets/img/gallery/ex-remont-dom-14-640.webp 640w, assets/img/gallery/ex-remont-dom-14.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="karkas" hidden data-full="assets/img/gallery/ex-remont-dom-15.webp" aria-label="Открыть изображение Дома 15">
+          <img src="assets/img/gallery/ex-remont-dom-15-640.webp" srcset="assets/img/gallery/ex-remont-dom-15-640.webp 640w, assets/img/gallery/ex-remont-dom-15.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="beton" hidden data-full="assets/img/gallery/ex-remont-dom-16.webp" aria-label="Открыть изображение Дома 16">
+          <img src="assets/img/gallery/ex-remont-dom-16-640.webp" srcset="assets/img/gallery/ex-remont-dom-16-640.webp 640w, assets/img/gallery/ex-remont-dom-16.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="beton" hidden data-full="assets/img/gallery/ex-remont-dom-17.webp" aria-label="Открыть изображение Дома 17">
+          <img src="assets/img/gallery/ex-remont-dom-17-640.webp" srcset="assets/img/gallery/ex-remont-dom-17-640.webp 640w, assets/img/gallery/ex-remont-dom-17.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="beton" hidden data-full="assets/img/gallery/ex-remont-dom-18.webp" aria-label="Открыть изображение Дома 18">
+          <img src="assets/img/gallery/ex-remont-dom-18-640.webp" srcset="assets/img/gallery/ex-remont-dom-18-640.webp 640w, assets/img/gallery/ex-remont-dom-18.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="beton" hidden data-full="assets/img/gallery/ex-remont-dom-19.webp" aria-label="Открыть изображение Дома 19">
+          <img src="assets/img/gallery/ex-remont-dom-19-640.webp" srcset="assets/img/gallery/ex-remont-dom-19-640.webp 640w, assets/img/gallery/ex-remont-dom-19.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="dom" data-mat="beton" hidden data-full="assets/img/gallery/ex-remont-dom-20.webp" aria-label="Открыть изображение Дома 20">
+          <img src="assets/img/gallery/ex-remont-dom-20-640.webp" srcset="assets/img/gallery/ex-remont-dom-20-640.webp 640w, assets/img/gallery/ex-remont-dom-20.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-1.webp" aria-label="Открыть изображение Коммерция 1">
+          <img src="assets/img/gallery/ex-remont-kom-1-640.webp" srcset="assets/img/gallery/ex-remont-kom-1-640.webp 640w, assets/img/gallery/ex-remont-kom-1.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-2.webp" aria-label="Открыть изображение Коммерция 2">
+          <img src="assets/img/gallery/ex-remont-kom-2-640.webp" srcset="assets/img/gallery/ex-remont-kom-2-640.webp 640w, assets/img/gallery/ex-remont-kom-2.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-3.webp" aria-label="Открыть изображение Коммерция 3">
+          <img src="assets/img/gallery/ex-remont-kom-3-640.webp" srcset="assets/img/gallery/ex-remont-kom-3-640.webp 640w, assets/img/gallery/ex-remont-kom-3.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-4.webp" aria-label="Открыть изображение Коммерция 4">
+          <img src="assets/img/gallery/ex-remont-kom-4-640.webp" srcset="assets/img/gallery/ex-remont-kom-4-640.webp 640w, assets/img/gallery/ex-remont-kom-4.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-5.webp" aria-label="Открыть изображение Коммерция 5">
+          <img src="assets/img/gallery/ex-remont-kom-5-640.webp" srcset="assets/img/gallery/ex-remont-kom-5-640.webp 640w, assets/img/gallery/ex-remont-kom-5.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-6.webp" aria-label="Открыть изображение Коммерция 6">
+          <img src="assets/img/gallery/ex-remont-kom-6-640.webp" srcset="assets/img/gallery/ex-remont-kom-6-640.webp 640w, assets/img/gallery/ex-remont-kom-6.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-7.webp" aria-label="Открыть изображение Коммерция 7">
+          <img src="assets/img/gallery/ex-remont-kom-7-640.webp" srcset="assets/img/gallery/ex-remont-kom-7-640.webp 640w, assets/img/gallery/ex-remont-kom-7.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-8.webp" aria-label="Открыть изображение Коммерция 8">
+          <img src="assets/img/gallery/ex-remont-kom-8-640.webp" srcset="assets/img/gallery/ex-remont-kom-8-640.webp 640w, assets/img/gallery/ex-remont-kom-8.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-9.webp" aria-label="Открыть изображение Коммерция 9">
+          <img src="assets/img/gallery/ex-remont-kom-9-640.webp" srcset="assets/img/gallery/ex-remont-kom-9-640.webp 640w, assets/img/gallery/ex-remont-kom-9.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-10.webp" aria-label="Открыть изображение Коммерция 10">
+          <img src="assets/img/gallery/ex-remont-kom-10-640.webp" srcset="assets/img/gallery/ex-remont-kom-10-640.webp 640w, assets/img/gallery/ex-remont-kom-10.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-11.webp" aria-label="Открыть изображение Коммерция 11">
+          <img src="assets/img/gallery/ex-remont-kom-11-640.webp" srcset="assets/img/gallery/ex-remont-kom-11-640.webp 640w, assets/img/gallery/ex-remont-kom-11.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-12.webp" aria-label="Открыть изображение Коммерция 12">
+          <img src="assets/img/gallery/ex-remont-kom-12-640.webp" srcset="assets/img/gallery/ex-remont-kom-12-640.webp 640w, assets/img/gallery/ex-remont-kom-12.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-13.webp" aria-label="Открыть изображение Коммерция 13">
+          <img src="assets/img/gallery/ex-remont-kom-13-640.webp" srcset="assets/img/gallery/ex-remont-kom-13-640.webp 640w, assets/img/gallery/ex-remont-kom-13.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-14.webp" aria-label="Открыть изображение Коммерция 14">
+          <img src="assets/img/gallery/ex-remont-kom-14-640.webp" srcset="assets/img/gallery/ex-remont-kom-14-640.webp 640w, assets/img/gallery/ex-remont-kom-14.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-15.webp" aria-label="Открыть изображение Коммерция 15">
+          <img src="assets/img/gallery/ex-remont-kom-15-640.webp" srcset="assets/img/gallery/ex-remont-kom-15-640.webp 640w, assets/img/gallery/ex-remont-kom-15.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-16.webp" aria-label="Открыть изображение Коммерция 16">
+          <img src="assets/img/gallery/ex-remont-kom-16-640.webp" srcset="assets/img/gallery/ex-remont-kom-16-640.webp 640w, assets/img/gallery/ex-remont-kom-16.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-17.webp" aria-label="Открыть изображение Коммерция 17">
+          <img src="assets/img/gallery/ex-remont-kom-17-640.webp" srcset="assets/img/gallery/ex-remont-kom-17-640.webp 640w, assets/img/gallery/ex-remont-kom-17.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-18.webp" aria-label="Открыть изображение Коммерция 18">
+          <img src="assets/img/gallery/ex-remont-kom-18-640.webp" srcset="assets/img/gallery/ex-remont-kom-18-640.webp 640w, assets/img/gallery/ex-remont-kom-18.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-19.webp" aria-label="Открыть изображение Коммерция 19">
+          <img src="assets/img/gallery/ex-remont-kom-19-640.webp" srcset="assets/img/gallery/ex-remont-kom-19-640.webp 640w, assets/img/gallery/ex-remont-kom-19.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="kom" hidden data-full="assets/img/gallery/ex-remont-kom-20.webp" aria-label="Открыть изображение Коммерция 20">
+          <img src="assets/img/gallery/ex-remont-kom-20-640.webp" srcset="assets/img/gallery/ex-remont-kom-20-640.webp 640w, assets/img/gallery/ex-remont-kom-20.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-1.webp" aria-label="Открыть изображение Гаражи 1">
+          <img src="assets/img/gallery/ex-remont-gar-1-640.webp" srcset="assets/img/gallery/ex-remont-gar-1-640.webp 640w, assets/img/gallery/ex-remont-gar-1.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-2.webp" aria-label="Открыть изображение Гаражи 2">
+          <img src="assets/img/gallery/ex-remont-gar-2-640.webp" srcset="assets/img/gallery/ex-remont-gar-2-640.webp 640w, assets/img/gallery/ex-remont-gar-2.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-3.webp" aria-label="Открыть изображение Гаражи 3">
+          <img src="assets/img/gallery/ex-remont-gar-3-640.webp" srcset="assets/img/gallery/ex-remont-gar-3-640.webp 640w, assets/img/gallery/ex-remont-gar-3.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-4.webp" aria-label="Открыть изображение Гаражи 4">
+          <img src="assets/img/gallery/ex-remont-gar-4-640.webp" srcset="assets/img/gallery/ex-remont-gar-4-640.webp 640w, assets/img/gallery/ex-remont-gar-4.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-5.webp" aria-label="Открыть изображение Гаражи 5">
+          <img src="assets/img/gallery/ex-remont-gar-5-640.webp" srcset="assets/img/gallery/ex-remont-gar-5-640.webp 640w, assets/img/gallery/ex-remont-gar-5.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-6.webp" aria-label="Открыть изображение Гаражи 6">
+          <img src="assets/img/gallery/ex-remont-gar-6-640.webp" srcset="assets/img/gallery/ex-remont-gar-6-640.webp 640w, assets/img/gallery/ex-remont-gar-6.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-7.webp" aria-label="Открыть изображение Гаражи 7">
+          <img src="assets/img/gallery/ex-remont-gar-7-640.webp" srcset="assets/img/gallery/ex-remont-gar-7-640.webp 640w, assets/img/gallery/ex-remont-gar-7.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-8.webp" aria-label="Открыть изображение Гаражи 8">
+          <img src="assets/img/gallery/ex-remont-gar-8-640.webp" srcset="assets/img/gallery/ex-remont-gar-8-640.webp 640w, assets/img/gallery/ex-remont-gar-8.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-9.webp" aria-label="Открыть изображение Гаражи 9">
+          <img src="assets/img/gallery/ex-remont-gar-9-640.webp" srcset="assets/img/gallery/ex-remont-gar-9-640.webp 640w, assets/img/gallery/ex-remont-gar-9.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-10.webp" aria-label="Открыть изображение Гаражи 10">
+          <img src="assets/img/gallery/ex-remont-gar-10-640.webp" srcset="assets/img/gallery/ex-remont-gar-10-640.webp 640w, assets/img/gallery/ex-remont-gar-10.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-11.webp" aria-label="Открыть изображение Гаражи 11">
+          <img src="assets/img/gallery/ex-remont-gar-11-640.webp" srcset="assets/img/gallery/ex-remont-gar-11-640.webp 640w, assets/img/gallery/ex-remont-gar-11.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-12.webp" aria-label="Открыть изображение Гаражи 12">
+          <img src="assets/img/gallery/ex-remont-gar-12-640.webp" srcset="assets/img/gallery/ex-remont-gar-12-640.webp 640w, assets/img/gallery/ex-remont-gar-12.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-13.webp" aria-label="Открыть изображение Гаражи 13">
+          <img src="assets/img/gallery/ex-remont-gar-13-640.webp" srcset="assets/img/gallery/ex-remont-gar-13-640.webp 640w, assets/img/gallery/ex-remont-gar-13.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-14.webp" aria-label="Открыть изображение Гаражи 14">
+          <img src="assets/img/gallery/ex-remont-gar-14-640.webp" srcset="assets/img/gallery/ex-remont-gar-14-640.webp 640w, assets/img/gallery/ex-remont-gar-14.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-15.webp" aria-label="Открыть изображение Гаражи 15">
+          <img src="assets/img/gallery/ex-remont-gar-15-640.webp" srcset="assets/img/gallery/ex-remont-gar-15-640.webp 640w, assets/img/gallery/ex-remont-gar-15.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-16.webp" aria-label="Открыть изображение Гаражи 16">
+          <img src="assets/img/gallery/ex-remont-gar-16-640.webp" srcset="assets/img/gallery/ex-remont-gar-16-640.webp 640w, assets/img/gallery/ex-remont-gar-16.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-17.webp" aria-label="Открыть изображение Гаражи 17">
+          <img src="assets/img/gallery/ex-remont-gar-17-640.webp" srcset="assets/img/gallery/ex-remont-gar-17-640.webp 640w, assets/img/gallery/ex-remont-gar-17.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-18.webp" aria-label="Открыть изображение Гаражи 18">
+          <img src="assets/img/gallery/ex-remont-gar-18-640.webp" srcset="assets/img/gallery/ex-remont-gar-18-640.webp 640w, assets/img/gallery/ex-remont-gar-18.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-19.webp" aria-label="Открыть изображение Гаражи 19">
+          <img src="assets/img/gallery/ex-remont-gar-19-640.webp" srcset="assets/img/gallery/ex-remont-gar-19-640.webp 640w, assets/img/gallery/ex-remont-gar-19.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+              <button type="button" class="gal__item" data-cat="gar" hidden data-full="assets/img/gallery/ex-remont-gar-20.webp" aria-label="Открыть изображение Гаражи 20">
+          <img src="assets/img/gallery/ex-remont-gar-20-640.webp" srcset="assets/img/gallery/ex-remont-gar-20-640.webp 640w, assets/img/gallery/ex-remont-gar-20.webp 1200w" sizes="(max-width:760px) 84vw, (max-width:1080px) 48vw, 24vw" loading="lazy" decoding="async" width="640" height="480" alt="">
+          <span class="gal__mark">3D-визуализация</span>        </button>
+          </div>
+  </div>
+</section>
+
   <!-- 7. ЭТАПЫ РАБОТЫ С 3D-РАЗРЕЗОМ (Light, с remont-05) -->
   <section class="rh-sec rh-light reveal" id="stages">
     <div class="container">
@@ -707,6 +973,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   </div>
 </footer>
 
+<script id="remont-perm-gallery-js-js" src="assets/gallery.js?ver=1.1.0"></script>
 <script id="remont-perm-app-js-extra">
 var remontPermConfig = {"ajaxUrl":"#preview-disabled","nonce":"ad228ba01c","thanksUrl":"#thanks-preview"};
 //# sourceURL=remont-perm-app-js-extra
