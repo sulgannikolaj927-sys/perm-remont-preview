@@ -80,12 +80,17 @@
     document.documentElement.classList.add("js-reveal");
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
           entry.target.classList.add("is-visible");
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.01, rootMargin: "120px 0px 120px 0px" });
+    window.addEventListener("scroll", function () {
+      document.querySelectorAll(".reveal:not(.is-visible)").forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight + 120) el.classList.add("is-visible");
+      });
+    }, { passive: true });
     document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
   }
 

@@ -1439,6 +1439,8 @@ body[data-section="remont-pod-klyuch"] {
 }
 
 .rh-quiz-aside {
+  position: sticky;
+  top: 96px;
   background: var(--rh-dark-1);
   color: #F5F3EF;
   border-radius: 22px;
@@ -1735,12 +1737,43 @@ body[data-section="remont-pod-klyuch"] {
 
 @media (max-width: 640px) {
   .rh-sec {
-    padding: 48px 0;
+    padding: 44px 0;
   }
   .rh-hero {
-    padding: 26px 0 44px;
+    padding: 18px 0 36px;
   }
-  .rh-hero-facts,
+  .rh-hero-grid {
+    gap: 20px;
+  }
+  .rh-hero h1 {
+    font-size: 28px;
+    margin: 10px 0 10px;
+  }
+  .rh-lead {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  .rh-hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .rh-fact {
+    padding: 8px 11px;
+    flex: 1 1 auto;
+  }
+  .rh-fact span {
+    display: none;
+  }
+  .rh-fact strong {
+    margin: 0;
+    font-size: 12.5px;
+  }
+  .rh-quiz-aside {
+    position: static;
+  }
+  .rh-hero-facts-unused,
   .rh-dark-list,
   .rh-quiz-tiles,
   .rh-cards-2x3,
