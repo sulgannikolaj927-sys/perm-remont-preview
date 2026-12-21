@@ -340,7 +340,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
           <!-- Финальный шаг квиза -->
           <div class="quiz-step" data-quiz-step="5">
             <h3>Куда отправить расчёт и когда удобно созвониться?</h3>
-            <form action="#preview-disabled" method="POST" data-lead-form data-quiz-form novalidate>
+            <form action="#preview-disabled" method="POST" data-preview-form data-quiz-form novalidate>
               <input type="hidden" name="action" value="remont_perm_lead">
               <input type="hidden" name="section_name" value="Пристрой к дому в Перми">
               <input type="hidden" name="section_slug" value="pristroy-k-domu">
@@ -650,7 +650,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
       <div class="rh-form-card">
         <h3>Запрос расчёта сметы</h3>
-        <form action="#preview-disabled" method="POST" data-lead-form novalidate>
+        <form action="#preview-disabled" method="POST" data-preview-form novalidate>
           <input type="hidden" name="action" value="remont_perm_lead">
           <input type="hidden" name="section_name" value="Пристрой к дому в Перми">
           <input type="hidden" name="section_slug" value="pristroy-k-domu">
@@ -742,7 +742,7 @@ var remontPermConfig = {"ajaxUrl":"#","nonce":"ad228ba01c","thanksUrl":"#thanks-
 <script>
 document.addEventListener("submit", function(e){
   var f = e.target;
-  if (f && f.matches && f.matches("[data-lead-form]")) {
+  if (f && f.matches && f.matches("[data-preview-form]")) {
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();
