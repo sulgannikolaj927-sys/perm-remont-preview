@@ -4,229 +4,114 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="robots" content="noindex, nofollow">
-  <title>3D-конструктор ремонта помещений — прототип</title>
+  <title>2D/3D-конструктор ремонта помещений — Ключ59</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23B4532A'/><path d='M8 22V12l8-5 8 5v10h-5v-6h-6v6z' fill='white'/></svg>">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar__left">
-      <span class="brand-badge">Ключ59</span>
-      <span class="topbar__title">3D-конструктор планировки и отделки</span>
-      <span class="demo-pill">Прототип · без отправки заявок</span>
+    <div class="topbar__group topbar__brand">
+      <a href="../" class="brand-badge" title="На главную Ключ59">Ключ59</a>
+      <span class="topbar__title">Редактор планировки 2D / 3D</span>
     </div>
-    <div class="topbar__right">
-      <div class="steps-nav" role="tablist" aria-label="Шаги конструктора">
-        <button class="step-tab is-active" data-step-tab="1" role="tab" aria-selected="true">
-          <span class="step-tab__num">1</span> Планировка
-        </button>
-        <button class="step-tab" data-step-tab="2" role="tab" aria-selected="false">
-          <span class="step-tab__num">2</span> Отделка
-        </button>
-        <button class="step-tab" data-step-tab="3" role="tab" aria-selected="false">
-          <span class="step-tab__num">3</span> Смета
-        </button>
-      </div>
+
+    <div class="topbar__group view-switch" role="tablist" aria-label="Режим отображения">
+      <button class="vbtn is-active" data-view="2d"><span class="lbl-full">2D план</span><span class="lbl-sm">2D</span></button>
+      <button class="vbtn vbtn--desktop" data-view="split">2D + 3D</button>
+      <button class="vbtn" data-view="3d"><span class="lbl-full">3D вид</span><span class="lbl-sm">3D</span></button>
+    </div>
+
+    <div class="topbar__group topbar__actions">
+      <button class="tbtn" id="btn-undo" title="Отменить (Ctrl+Z)" aria-label="Отменить">↶</button>
+      <button class="tbtn" id="btn-redo" title="Повторить (Ctrl+Y)" aria-label="Повторить">↷</button>
+      <button class="tbtn tbtn--text hide-sm" id="btn-open-templates">Шаблоны</button>
+      <button class="tbtn tbtn--text hide-sm" id="btn-blank">Чистый лист</button>
+      <button class="tbtn tbtn--text hide-sm" id="btn-export-png">PNG</button>
+      <button class="tbtn tbtn--accent" id="btn-open-summary"><span class="lbl-full">Проект и смета</span><span class="lbl-sm">Смета</span></button>
     </div>
   </header>
 
-  <main class="workspace">
-    <section class="viewport-pane" aria-label="3D-план помещения">
-      <div id="canvas-wrap" class="canvas-wrap"></div>
+  <div class="editor-shell">
+    <!-- Левая панель инструментов (на телефоне становится нижней панелью) -->
+    <nav class="toolbar" aria-label="Инструменты редактора">
+      <button class="tool-btn is-active" data-tool="select">
+        <span class="tool-ic">↖</span><span class="tool-lbl">Выбор</span>
+      </button>
+      <button class="tool-btn" data-tool="wall">
+        <span class="tool-ic">╱</span><span class="tool-lbl">Стена</span>
+      </button>
+      <button class="tool-btn" data-tool="door">
+        <span class="tool-ic">▯</span><span class="tool-lbl">Дверь</span>
+      </button>
+      <button class="tool-btn" data-tool="window">
+        <span class="tool-ic">⊞</span><span class="tool-lbl">Окно</span>
+      </button>
+      <button class="tool-btn" data-panel="catalog">
+        <span class="tool-ic">🛋</span><span class="tool-lbl">Мебель</span>
+      </button>
+      <button class="tool-btn" data-panel="templates">
+        <span class="tool-ic">▤</span><span class="tool-lbl">Планы</span>
+      </button>
+    </nav>
 
-      <div class="hud-top">
-        <div class="selected-pill" id="selected-pill">
-          <span class="selected-pill__dot"></span>
-          <span id="selected-pill-text">Выберите комнату на плане</span>
+    <!-- Область холстов 2D и 3D -->
+    <main class="stage" data-view-mode="2d" id="stage">
+      <div class="pane pane--2d" id="pane-2d">
+        <canvas id="canvas-2d"></canvas>
+        <div class="stage-hud stage-hud--top">
+          <div class="hud-pill" id="hud-metrics">0 комн. · 0 м²</div>
+          <div class="hud-actions">
+            <button class="hud-mini" id="btn-fit-2d" title="Показать весь план">По центру</button>
+            <button class="hud-mini" id="btn-finish-wall" hidden>Завершить стену</button>
+          </div>
         </div>
-        <div class="hud-metrics" id="hud-metrics">—</div>
+        <div class="stage-toast" id="stage-toast" hidden></div>
       </div>
 
-      <div class="hud-bottom">
-        <div class="hud-group">
-          <button class="hud-btn is-active" id="btn-view-iso" title="Изометрический вид">Изометрия</button>
-          <button class="hud-btn" id="btn-view-focus" title="Приблизить выбранную комнату">Крупно комнату</button>
-          <button class="hud-btn" id="btn-view-top" title="Вид сверху">Сверху</button>
-        </div>
-        <div class="hud-group">
-          <button class="hud-btn is-active" id="btn-walls-cut" title="Архитектурный разрез стен">Разрез стен</button>
-          <button class="hud-btn" id="btn-light-cycle" title="Переключить освещение">Свет: Дневной</button>
+      <div class="pane pane--3d" id="pane-3d">
+        <div id="canvas-3d" class="canvas-3d"></div>
+        <div class="stage-hud stage-hud--bottom">
+          <button class="hud-mini is-active" id="btn-3d-cut">Разрез стен</button>
+          <button class="hud-mini" id="btn-3d-light">Свет: Дневной</button>
+          <button class="hud-mini" id="btn-3d-fit">Сброс камеры</button>
         </div>
       </div>
+    </main>
 
-      <div class="hud-hint">Вращение — 1 палец / ЛКМ · Зум — колесо / 2 пальца · Клик по комнате — выбрать</div>
-    </section>
-
-    <aside class="control-pane" aria-label="Настройки конструктора">
-      <!-- Шаг 1: Объект и планировка -->
-      <div class="step-panel is-active" data-step-panel="1">
-        <div class="panel-head">
-          <span class="panel-kicker">Шаг 1 из 3</span>
-          <h1 class="panel-title">Объект и планировка</h1>
-        </div>
-
-        <div class="field-block">
-          <div class="field-label">Тип объекта</div>
-          <div class="seg-grid seg-grid--4" id="obj-type-grid"></div>
-        </div>
-
-        <div class="field-block">
-          <div class="field-label">Шаблон планировки</div>
-          <div class="preset-list" id="preset-list"></div>
-        </div>
-
-        <div class="field-block">
-          <div class="field-label-row">
-            <span class="field-label">Комнаты (<span id="rooms-count">0</span>)</span>
-            <span class="field-sub" id="total-area-label">Общая: 0 м²</span>
-          </div>
-          <div class="room-chips" id="room-chips"></div>
-        </div>
-
-        <div class="field-block card-soft">
-          <div class="room-edit-row">
-            <span class="room-edit-name" id="edit-room-name">—</span>
-            <span class="room-edit-area" id="edit-room-area">—</span>
-          </div>
-
-          <div class="seg-grid seg-grid--2" style="margin-top:8px;">
-            <button class="seg-btn" id="btn-shape-rect">Прямоугольная</button>
-            <button class="seg-btn" id="btn-shape-L">Г-образная</button>
-          </div>
-
-          <!-- Размеры прямоугольной / основной части -->
-          <div class="dim-grid" id="dim-grid-main">
-            <label class="dim-field">
-              <span class="dim-label" id="lbl-dim-w">Длина, м</span>
-              <input type="number" id="inp-dim-w" class="dim-input" step="0.1" min="1.5" max="12">
-            </label>
-            <label class="dim-field">
-              <span class="dim-label" id="lbl-dim-d">Ширина, м</span>
-              <input type="number" id="inp-dim-d" class="dim-input" step="0.1" min="1.5" max="12">
-            </label>
-            <label class="dim-field">
-              <span class="dim-label">Площадь, м²</span>
-              <input type="number" id="inp-dim-area" class="dim-input" step="0.5" min="2.5" max="120">
-            </label>
-            <label class="dim-field">
-              <span class="dim-label">Потолок, м</span>
-              <input type="number" id="inp-dim-h" class="dim-input" step="0.1" min="2.1" max="4.5">
-            </label>
-          </div>
-
-          <!-- Размеры 2-й части для Г-образной комнаты -->
-          <div class="dim-L-box" id="dim-L-box" hidden>
-            <div class="dim-L-info" id="dim-L-info">Часть 1 + Часть 2</div>
-            <div class="dim-grid dim-grid--2">
-              <label class="dim-field">
-                <span class="dim-label">Часть 2: длина, м</span>
-                <input type="number" id="inp-dim-w2" class="dim-input" step="0.1" min="1.0" max="10">
-              </label>
-              <label class="dim-field">
-                <span class="dim-label">Часть 2: ширина, м</span>
-                <input type="number" id="inp-dim-d2" class="dim-input" step="0.1" min="1.0" max="10">
-              </label>
-            </div>
-          </div>
-
-          <div class="dim-summary-line" id="dim-summary-line">Пол: 0 м² · Стены: 0 м²</div>
-
-          <label class="toggle-row" style="margin-top:8px;">
-            <input type="checkbox" id="chk-partition">
-            <span class="toggle-track"></span>
-            <span class="toggle-text">Внутренняя перегородка с проёмом</span>
-          </label>
-
-          <div class="action-row" style="margin-top:10px;">
-            <select id="add-room-type" class="select-sm" aria-label="Тип новой комнаты">
-              <option value="bedroom">Спальня</option>
-              <option value="living">Гостиная</option>
-              <option value="office">Кабинет</option>
-              <option value="kitchen">Кухня</option>
-              <option value="bath">Санузел</option>
-            </select>
-            <button class="btn-outline" id="btn-add-room">+ Добавить</button>
-            <button class="btn-danger-ghost" id="btn-remove-room">Убрать</button>
-          </div>
-        </div>
-
-        <div class="panel-footer">
-          <button class="btn-primary btn-full" id="btn-goto-step2">Перейти к отделке комнат →</button>
-        </div>
+    <!-- Правая панель (на телефоне — выдвижная шторка снизу) -->
+    <aside class="inspector" id="inspector" aria-label="Свойства и каталог">
+      <div class="inspector__head">
+        <span class="inspector__title" id="inspector-title">Свойства плана</span>
+        <button class="inspector__close" id="btn-close-inspector" aria-label="Закрыть панель">✕</button>
       </div>
-
-      <!-- Шаг 2: Отделка выбранной комнаты -->
-      <div class="step-panel" data-step-panel="2">
-        <div class="panel-head">
-          <span class="panel-kicker">Шаг 2 из 3</span>
-          <h2 class="panel-title">Отделка: <span id="step2-room-title">—</span></h2>
-        </div>
-
-        <div class="field-block">
-          <div class="field-label">Выберите комнату</div>
-          <div class="room-chips" id="room-chips-step2"></div>
-        </div>
-
-        <div class="field-block">
-          <div class="field-label">Стены — краска</div>
-          <div class="swatch-grid swatch-grid--6" id="wall-paint-grid"></div>
-        </div>
-
-        <div class="field-block">
-          <div class="field-label">Стены — обои</div>
-          <div class="swatch-grid swatch-grid--3" id="wall-paper-grid"></div>
-        </div>
-
-        <div class="field-block">
-          <div class="field-label">Напольное покрытие</div>
-          <div class="swatch-grid swatch-grid--2" id="floor-grid"></div>
-        </div>
-
-        <div class="field-block">
-          <div class="field-label">Стиль мебели</div>
-          <div class="seg-grid seg-grid--3" id="furniture-style-grid"></div>
-        </div>
-
-        <div class="field-block">
-          <div class="field-label">Освещение сцены</div>
-          <div class="seg-grid seg-grid--3" id="light-preset-grid"></div>
-        </div>
-
-        <div class="field-block">
-          <button class="btn-outline btn-full" id="btn-apply-all">Применить эту отделку ко всем комнатам</button>
-        </div>
-
-        <div class="panel-footer panel-footer--split">
-          <button class="btn-ghost" id="btn-back-step1">← План</button>
-          <button class="btn-primary" id="btn-goto-step3">Получить проект и смету →</button>
-        </div>
-      </div>
-
-      <!-- Шаг 3: Сводка и демо-заявка -->
-      <div class="step-panel" data-step-panel="3">
-        <div class="panel-head">
-          <span class="panel-kicker">Шаг 3 из 3</span>
-          <h2 class="panel-title">Сводка для сметы</h2>
-        </div>
-
-        <div class="summary-meta" id="summary-meta"></div>
-        <div class="summary-rooms" id="summary-rooms"></div>
-
-        <form class="demo-form" id="demo-lead-form" novalidate>
-          <div class="field-label">Получить проект и расчёт сметы</div>
-          <input type="text" class="input-field" id="lead-name" placeholder="Ваше имя" autocomplete="off">
-          <input type="tel" class="input-field" id="lead-phone" placeholder="+7 (___) ___-__-__" autocomplete="off">
-          <button type="submit" class="btn-primary btn-full">Получить проект и смету</button>
-          <div class="demo-result" id="demo-result" hidden></div>
-        </form>
-
-        <div class="panel-footer panel-footer--split">
-          <button class="btn-ghost" id="btn-back-step2">← Отделка</button>
-          <button class="btn-outline" id="btn-copy-summary">Скопировать сводку</button>
-        </div>
-      </div>
+      <div class="inspector__body" id="inspector-body"></div>
     </aside>
-  </main>
+  </div>
+
+  <!-- Модальное окно: Получить проект и смету -->
+  <div class="modal-backdrop" id="summary-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">Ключ59 · Черновик для расчёта</span>
+          <h2 class="modal-title" id="modal-title">Сводка проекта для сметы</h2>
+        </div>
+        <button class="inspector__close" id="btn-close-modal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="summary-body"></div>
+      <form class="demo-form" id="demo-lead-form" novalidate>
+        <div class="demo-form__row">
+          <input type="text" class="inp" id="lead-name" placeholder="Ваше имя" autocomplete="off">
+          <input type="tel" class="inp" id="lead-phone" placeholder="+7 (900) 000-00-00" autocomplete="off">
+        </div>
+        <div class="demo-form__btns">
+          <button type="submit" class="btn-primary">Получить проект и смету</button>
+          <button type="button" class="btn-outline" id="btn-copy-summary">Скопировать сводку</button>
+        </div>
+        <div class="demo-result" id="demo-result" hidden></div>
+      </form>
+    </div>
+  </div>
 
   <script type="module" src="./js/app.js"></script>
 </body>

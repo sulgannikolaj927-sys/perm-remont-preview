@@ -1,0 +1,106 @@
+
+  <header class="topbar">
+    <div class="topbar__group topbar__brand">
+      <a href="/" class="brand-badge" title="На главную Ключ59">Ключ59</a>
+      <span class="topbar__title">Редактор планировки 2D / 3D</span>
+    </div>
+
+    <div class="topbar__group view-switch" role="tablist" aria-label="Режим отображения">
+      <button class="vbtn is-active" data-view="2d"><span class="lbl-full">2D план</span><span class="lbl-sm">2D</span></button>
+      <button class="vbtn vbtn--desktop" data-view="split">2D + 3D</button>
+      <button class="vbtn" data-view="3d"><span class="lbl-full">3D вид</span><span class="lbl-sm">3D</span></button>
+    </div>
+
+    <div class="topbar__group topbar__actions">
+      <button class="tbtn" id="btn-undo" title="Отменить (Ctrl+Z)" aria-label="Отменить">↶</button>
+      <button class="tbtn" id="btn-redo" title="Повторить (Ctrl+Y)" aria-label="Повторить">↷</button>
+      <button class="tbtn tbtn--text hide-sm" id="btn-open-templates">Шаблоны</button>
+      <button class="tbtn tbtn--text hide-sm" id="btn-blank">Чистый лист</button>
+      <button class="tbtn tbtn--text hide-sm" id="btn-export-png">PNG</button>
+      <button class="tbtn tbtn--accent" id="btn-open-summary"><span class="lbl-full">Проект и смета</span><span class="lbl-sm">Смета</span></button>
+    </div>
+  </header>
+
+  <div class="editor-shell">
+    <!-- Левая панель инструментов (на телефоне становится нижней панелью) -->
+    <nav class="toolbar" aria-label="Инструменты редактора">
+      <button class="tool-btn is-active" data-tool="select">
+        <span class="tool-ic">↖</span><span class="tool-lbl">Выбор</span>
+      </button>
+      <button class="tool-btn" data-tool="wall">
+        <span class="tool-ic">╱</span><span class="tool-lbl">Стена</span>
+      </button>
+      <button class="tool-btn" data-tool="door">
+        <span class="tool-ic">▯</span><span class="tool-lbl">Дверь</span>
+      </button>
+      <button class="tool-btn" data-tool="window">
+        <span class="tool-ic">⊞</span><span class="tool-lbl">Окно</span>
+      </button>
+      <button class="tool-btn" data-panel="catalog">
+        <span class="tool-ic">🛋</span><span class="tool-lbl">Мебель</span>
+      </button>
+      <button class="tool-btn" data-panel="templates">
+        <span class="tool-ic">▤</span><span class="tool-lbl">Планы</span>
+      </button>
+    </nav>
+
+    <!-- Область холстов 2D и 3D -->
+    <main class="stage" data-view-mode="2d" id="stage">
+      <div class="pane pane--2d" id="pane-2d">
+        <canvas id="canvas-2d"></canvas>
+        <div class="stage-hud stage-hud--top">
+          <div class="hud-pill" id="hud-metrics">0 комн. · 0 м²</div>
+          <div class="hud-actions">
+            <button class="hud-mini" id="btn-fit-2d" title="Показать весь план">По центру</button>
+            <button class="hud-mini" id="btn-finish-wall" hidden>Завершить стену</button>
+          </div>
+        </div>
+        <div class="stage-toast" id="stage-toast" hidden></div>
+      </div>
+
+      <div class="pane pane--3d" id="pane-3d">
+        <div id="canvas-3d" class="canvas-3d"></div>
+        <div class="stage-hud stage-hud--bottom">
+          <button class="hud-mini is-active" id="btn-3d-cut">Разрез стен</button>
+          <button class="hud-mini" id="btn-3d-light">Свет: Дневной</button>
+          <button class="hud-mini" id="btn-3d-fit">Сброс камеры</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Правая панель (на телефоне — выдвижная шторка снизу) -->
+    <aside class="inspector" id="inspector" aria-label="Свойства и каталог">
+      <div class="inspector__head">
+        <span class="inspector__title" id="inspector-title">Свойства плана</span>
+        <button class="inspector__close" id="btn-close-inspector" aria-label="Закрыть панель">✕</button>
+      </div>
+      <div class="inspector__body" id="inspector-body"></div>
+    </aside>
+  </div>
+
+  <!-- Модальное окно: Получить проект и смету -->
+  <div class="modal-backdrop" id="summary-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">Ключ59 · Черновик для расчёта</span>
+          <h2 class="modal-title" id="modal-title">Сводка проекта для сметы</h2>
+        </div>
+        <button class="inspector__close" id="btn-close-modal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="summary-body"></div>
+      <form class="demo-form" id="demo-lead-form" novalidate>
+        <div class="demo-form__row">
+          <input type="text" class="inp" id="lead-name" placeholder="Ваше имя" autocomplete="off">
+          <input type="tel" class="inp" id="lead-phone" placeholder="+7 (900) 000-00-00" autocomplete="off">
+        </div>
+        <div class="demo-form__btns">
+          <button type="submit" class="btn-primary">Получить проект и смету</button>
+          <button type="button" class="btn-outline" id="btn-copy-summary">Скопировать сводку</button>
+        </div>
+        <div class="demo-result" id="demo-result" hidden></div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
