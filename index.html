@@ -244,7 +244,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
           <div class="quiz-step" data-question="Контакты">
             <h3>6. Куда прислать расчёт сметы?</h3>
             <div class="quiz-summary" data-quiz-summary>Заполните контакты — свяжемся и уточним детали.</div>
-            <form action="#preview-disabled" method="POST" data-preview-form novalidate>
+            <form action="#preview-disabled" method="POST" data-preview-form novalidate onsubmit="event.preventDefault();var st=this.querySelector(\'[data-form-status]\');if(st)st.innerHTML=\'<div class=pv-msg>Это статический предпросмотр: отправка заявок отключена.</div>\';return false;">
               <input type="hidden" name="action" value="remont_perm_lead">
               <input type="hidden" name="section_name" value="Ремонт квартир под ключ в Перми">
               <input type="hidden" name="section_slug" value="remont-pod-klyuch">
@@ -570,7 +570,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       </div>
       <div class="rh-form-card">
         <h3>Запрос расчёта сметы</h3>
-        <form action="#preview-disabled" method="POST" data-preview-form novalidate>
+        <form action="#preview-disabled" method="POST" data-preview-form novalidate onsubmit="event.preventDefault();var st=this.querySelector(\'[data-form-status]\');if(st)st.innerHTML=\'<div class=pv-msg>Это статический предпросмотр: отправка заявок отключена.</div>\';return false;">
           <input type="hidden" name="action" value="remont_perm_lead">
           <input type="hidden" name="section_name" value="Ремонт квартир под ключ в Перми">
           <input type="hidden" name="section_slug" value="remont-pod-klyuch">
