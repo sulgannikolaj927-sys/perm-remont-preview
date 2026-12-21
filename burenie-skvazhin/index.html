@@ -332,7 +332,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
           <!-- Финальный шаг квиза -->
           <div class="quiz-step" data-quiz-step="5">
             <h3>Куда отправить расчёт и когда удобно созвониться?</h3>
-            <form action="#preview-disabled" method="POST" data-preview-form data-quiz-form novalidate onsubmit="event.preventDefault();var st=this.querySelector(\'[data-form-status]\');if(st)st.innerHTML=\'<div class=pv-msg>Это статический предпросмотр: отправка заявок отключена.</div>\';return false;">
+            <form action="#preview-disabled" method="POST" data-preview-form data-quiz-form novalidate onsubmit="event.preventDefault();var st=this.querySelector('[data-form-status]');if(st)st.innerHTML='<div class=pv-msg>Это статический предпросмотр: отправка заявок отключена.</div>';return false;">
               <input type="hidden" name="action" value="remont_perm_lead">
               <input type="hidden" name="section_name" value="Бурение скважин на воду в Перми">
               <input type="hidden" name="section_slug" value="burenie-skvazhin">
@@ -632,7 +632,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
       <div class="rh-form-card">
         <h3>Запрос расчёта сметы</h3>
-        <form action="#preview-disabled" method="POST" data-preview-form novalidate onsubmit="event.preventDefault();var st=this.querySelector(\'[data-form-status]\');if(st)st.innerHTML=\'<div class=pv-msg>Это статический предпросмотр: отправка заявок отключена.</div>\';return false;">
+        <form action="#preview-disabled" method="POST" data-preview-form novalidate onsubmit="event.preventDefault();var st=this.querySelector('[data-form-status]');if(st)st.innerHTML='<div class=pv-msg>Это статический предпросмотр: отправка заявок отключена.</div>';return false;">
           <input type="hidden" name="action" value="remont_perm_lead">
           <input type="hidden" name="section_name" value="Бурение скважин на воду в Перми">
           <input type="hidden" name="section_slug" value="burenie-skvazhin">
@@ -717,23 +717,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/remont-perm/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script id="remont-perm-app-js-extra">
-var remontPermConfig = {"ajaxUrl":"#","nonce":"ad228ba01c","thanksUrl":"#thanks-preview"};
+var remontPermConfig = {"ajaxUrl":"#preview-disabled","nonce":"ad228ba01c","thanksUrl":"#thanks-preview"};
 //# sourceURL=remont-perm-app-js-extra
 </script>
 <script id="remont-perm-app-js" src="../assets/app.js?ver=1.1.0"></script>
-<script>
-document.addEventListener("submit", function(e){
-  var f = e.target;
-  if (f && f.matches && f.matches("[data-preview-form]")) {
-    e.preventDefault();
-    e.stopPropagation();
-    e.stopImmediatePropagation();
-    var st = f.querySelector("[data-form-status]");
-    if (st) {
-      st.innerHTML = '<div class="pv-msg">Это статический предпросмотр: отправка заявок отключена.</div>';
-    }
-  }
-}, true);
-</script>
 </body>
 </html>

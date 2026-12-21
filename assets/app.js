@@ -134,10 +134,21 @@
     var summaryBox = quizRoot.querySelector("[data-quiz-summary]");
     var hiddenAnswers = quizRoot.querySelector("[data-quiz-answers-input]");
 
+    function stepVisible(idx) {
+      var cond = steps[idx] && steps[idx].getAttribute("data-show-if");
+      if (!cond) return true;
+      var firstQ = steps[0].getAttribute("data-question");
+      return answers[firstQ] === cond;
+    }
+    function nextIdx(i) { var n = i + 1; while (n < totalSteps - 1 && !stepVisible(n)) n++; return n; }
+    function prevIdx(i) { var n = i - 1; while (n > 0 && !stepVisible(n)) n--; return n; }
+    function visibleCount() { var c = 0; for (var i = 0; i < totalSteps; i++) if (stepVisible(i)) c++; return c; }
+    function visiblePos(i) { var c = 0; for (var k = 0; k <= i; k++) if (stepVisible(k)) c++; return c; }
     function updateView() {
       steps.forEach(function (el, idx) { el.classList.toggle("active", idx === current); });
-      if (progressBar) progressBar.style.width = ((current + 1) / totalSteps) * 100 + "%";
-      if (stepLabel) stepLabel.textContent = "Шаг " + (current + 1) + " из " + totalSteps;
+      var vc = visibleCount(), vp = visiblePos(current);
+      if (progressBar) progressBar.style.width = (vp / vc) * 100 + "%";
+      if (stepLabel) stepLabel.textContent = "Шаг " + vp + " из " + vc;
       if (prevBtn) prevBtn.style.visibility = current === 0 ? "hidden" : "visible";
       if (nextBtn) nextBtn.style.display = current === totalSteps - 1 ? "none" : "inline-flex";
       if (current === totalSteps - 1 && summaryBox) {
@@ -165,13 +176,13 @@
         var key = stepEl.getAttribute("data-question") || "Параметр";
         answers[key] = opt.getAttribute("data-value") || opt.textContent.trim();
         if (current < totalSteps - 1) {
-          setTimeout(function () { current += 1; updateView(); }, 140);
+          setTimeout(function () { current = nextIdx(current); updateView(); }, 140);
         }
       });
     });
 
-    if (prevBtn) prevBtn.addEventListener("click", function () { if (current > 0) { current -= 1; updateView(); } });
-    if (nextBtn) nextBtn.addEventListener("click", function () { if (current < totalSteps - 1) { current += 1; updateView(); } });
+    if (prevBtn) prevBtn.addEventListener("click", function () { if (current > 0) { current = prevIdx(current); updateView(); } });
+    if (nextBtn) nextBtn.addEventListener("click", function () { if (current < totalSteps - 1) { current = nextIdx(current); updateView(); } });
     updateView();
   }
 
